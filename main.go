@@ -291,7 +291,7 @@ func toPackagesErrors(fset *token.FileSet, err error) []packages.Error {
 
 // stripCgo `import "C"` を含む f を cgo なしで型検査できる形に書き換え、書き換えたら true を返す
 // TinyGo の cgo は gc の cgo ツールでは処理できないので、C の宣言は再現せず次のように近似する
-// 対象は TinyGo 側の依存パッケージだけで、kandogo 自身のコードは cgo を使わない前提
+// 対象は TinyGo 側の依存パッケージだけで、lint 対象のコードは cgo を使わない前提
 // シグネチャや型宣言、`var x C.T` など型の位置に現れる C の型は扱わない
 //   - C.xxx を参照する関数は、シグネチャを保ったまま本体を panic にする
 //   - 定数・変数の値に現れる C.xxx は 0 にする

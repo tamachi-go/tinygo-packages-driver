@@ -1,0 +1,13 @@
+# go build と go test -c の成果物
+/tinygo-packages-driver
+*.test
+*.out
+
+.DS_Store
+
+# 個人用の設定
+mise.local.toml
+.mise.local.toml
+.vscode/
+.claude/settings.local.json
+.claude/worktrees/

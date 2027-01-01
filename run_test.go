@@ -13,7 +13,6 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
-// testTarget make lint の既定の TARGET と同じボード
 const testTarget = "xiao-rp2040"
 
 const fixturePattern = "./testdata/blink"
