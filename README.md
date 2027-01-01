@@ -61,6 +61,10 @@ $(DRIVER): mise.toml
 `go.mod` の `go` 行は使う側に求める最低の版で、開発に使う版（`mise.toml`）とは揃えない<br>
 最低の版で動くことは `make test-min-go` で確かめる
 
+`make vulncheck` は CI でも PR・main への push・毎日流す<br>
+新しい勧告が出ただけで関係ない PR が止まらないよう、必須チェックにはしない<br>
+govulncheck の版は `tools/go.mod` にある
+
 `uses:` を変えたら [`gh actions-lock`](https://github.com/github/gh-actions-lock) で `.github/workflows/actions.lock` を作り直す
 
 ## ライセンス
