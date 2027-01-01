@@ -1,0 +1,42 @@
+name: govulncheck
+
+# 新しい勧告が出ただけで関係ない PR がマージできなくならないよう、必須チェックの ci-ok とは別のワークフローにする
+# 依存を変えなくても勧告は増えるので、毎日流す
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    paths:
+      - "**.go"
+      - "**/go.mod"
+      - "**/go.sum"
+      - "mise.toml"
+      - "mise.lock"
+      - "Makefile"
+      - ".github/workflows/govulncheck.yml"
+  # 00 分ちょうどは GitHub の schedule が混んで遅れたり飛ばされたりしやすいので、分をずらす（00:17 UTC = 09:17 JST）
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  govulncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # version は ci.yml と揃える
+      - uses: jdx/mise-action@v5.7.0
+        with:
+          version: 2026.12.14
+      - run: make vulncheck

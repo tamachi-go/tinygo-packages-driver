@@ -32,6 +32,14 @@ lint: ## golangci-lint・actionlint
 	$(RUN) golangci-lint run ./...
 	$(RUN) actionlint
 
+# 新しい勧告が出ただけで結果が変わるので、lint や lefthook には入れず CI の govulncheck.yml で流す
+# 使っている Go の標準ライブラリで照合するため、GOTOOLCHAIN=local で mise.toml の Go から切り替わらないようにする
+# mise で入れると Go を上げても前の Go で作ったものが残り、新しい標準ライブラリを読めないことがあるので、go tool で今の Go から作る
+# govulncheck は環境変数 GOVERSION を実際の Go の版より優先し、脆弱性を見逃すので、mise が入れた分も含めて外す
+.PHONY: vulncheck
+vulncheck: ## govulncheck で既知の脆弱性を探す（ネットワークが要る）
+	GOTOOLCHAIN=local $(RUN) env -u GOVERSION go tool -modfile=tools/go.mod govulncheck -show version ./...
+
 .PHONY: fmt
 fmt: ## gofmt / goimports で整形する
 	$(RUN) golangci-lint fmt ./...

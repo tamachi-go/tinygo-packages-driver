@@ -22,7 +22,10 @@ GOPACKAGESDRIVER
 GOROOT
 gosec
 GOTOOLCHAIN
+GOVERSION
 govet
+govulncheck
+modfile
 nlreturn
 noctx
 noinlineerr
@@ -30,4 +33,5 @@ nonamedreturns
 shellcheck
 testpackage
 varnamelen
+vulncheck
 xiao
