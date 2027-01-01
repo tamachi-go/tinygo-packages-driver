@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "共通設定 (スケジュール・待ち期間・patch の自動のマージ・Dependabot との分担など) は tamachi-go/.github の renovate-config.json にあり、ここにはこのリポジトリ固有の設定だけを書く",
+  "extends": ["github>tamachi-go/.github:renovate-config"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "go.mod の go 行は使う側に求める最低の版なので、mise.toml の go に合わせて上げない (x/tools が求める版が上がったときは、その更新の go mod tidy が上げる)",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "enabled": false
+    },
+    {
+      "description": "TinyGo が対応する Go の版は限られるので、Go の minor / major 更新は TinyGo の対応を確認してから Dependency Dashboard で承認する",
+      "matchDepNames": ["go"],
+      "matchUpdateTypes": ["minor", "major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "ドライバーが x/tools の gcexportdata で書く型情報を golangci-lint が読むので、x/tools は golangci-lint の go.mod にある版より新しくできず、使う側の golangci-lint が同じ版に上がったのを確かめてから Dependency Dashboard で承認する",
+      "matchDepNames": ["golang.org/x/tools"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
