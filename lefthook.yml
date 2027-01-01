@@ -1,0 +1,21 @@
+# PATH 上の別の lefthook（Homebrew など）ではなく mise.toml で固定した版でフックを動かす
+lefthook: mise exec -- lefthook
+
+pre-commit:
+  commands:
+    fmt:
+      glob: "*.go"
+      run: make fmt
+      stage_fixed: true
+    lint:
+      glob:
+        - "*.go"
+        - ".github/workflows/*.yml"
+        - ".golangci.yml"
+        - "go.mod"
+        - "Makefile"
+        - "mise.toml"
+      run: make lint
+    spell:
+      # CI と同じ cspell（tamachi-go/.github の tools/_cspell の package-lock.json）で見る
+      run: mise run spell -- {staged_files}
