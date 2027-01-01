@@ -26,7 +26,7 @@ tinygo-packages-driver に Issue や Pull Request を出すときの決まり
   - `make spell` は git が追跡しているファイルだけを見るので、新しいファイルは先に `git add` する
   - `make vulncheck` は必須ではない
 - `mise.toml` のツールの版を変えたら、`mise lock` で `mise.lock` も直す
-- ワークフローの `uses:` を変えたら、`gh actions-lock` で `actions.lock` も直す（[README](README.md#開発)）
+- ワークフローの `uses:` を変えたら、[`gh actions-lock`](https://github.com/github/gh-actions-lock) で `.github/workflows/actions.lock` も直す
 
 ## ブランチ・コミット・PR
 

@@ -67,8 +67,6 @@ Issue や Pull Request を出すときの決まりは [CONTRIBUTING.md](CONTRIBU
 新しい勧告が出ただけで関係ない PR が止まらないよう、必須チェックにはしない<br>
 govulncheck の版は `tools/go.mod` にある
 
-`uses:` を変えたら [`gh actions-lock`](https://github.com/github/gh-actions-lock) で `.github/workflows/actions.lock` を作り直す
-
 ## ライセンス
 
 [MIT License](LICENSE)
