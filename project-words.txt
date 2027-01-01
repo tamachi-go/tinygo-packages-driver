@@ -23,6 +23,8 @@ GOROOT
 gosec
 GOTOOLCHAIN
 govet
+govulncheck
+modfile
 nlreturn
 noctx
 noinlineerr
@@ -30,4 +32,5 @@ nonamedreturns
 shellcheck
 testpackage
 varnamelen
+vulncheck
 xiao
