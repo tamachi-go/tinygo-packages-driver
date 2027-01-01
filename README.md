@@ -10,7 +10,7 @@ TinyGo の `machine` などは通常の Go の標準ライブラリになく、g
 Go 1.26 以降が要る
 
 ```sh
-go install github.com/tamachi-go/tinygo-packages-driver@v0.1.0
+go install github.com/tamachi-go/tinygo-packages-driver@v0.1.1
 ```
 
 実行時は `go` と `tinygo` を PATH から呼ぶ
@@ -23,7 +23,7 @@ Makefile に書く例:
 ```makefile
 TARGET := xiao-rp2040
 # パスに版を入れて、版を上げたら作り直されるようにする
-DRIVER_VERSION := v0.1.0
+DRIVER_VERSION := v0.1.1
 DRIVER := $(CURDIR)/build/tools/$(DRIVER_VERSION)/tinygo-packages-driver
 
 .PHONY: lint
