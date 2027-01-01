@@ -5,6 +5,12 @@
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
+      "description": "Go モジュールのメジャー更新は 14 日待つ",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["major"],
+      "minimumReleaseAge": "14 days"
+    },
+    {
       "description": "go.mod の go 行は使う側に求める最低の版なので、mise.toml の go に合わせて上げない (x/tools が求める版が上がったときは、その更新の go mod tidy が上げる)",
       "matchManagers": ["gomod"],
       "matchDepTypes": ["golang"],
