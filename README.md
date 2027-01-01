@@ -22,7 +22,9 @@ Makefile に書く例:
 
 ```makefile
 TARGET := xiao-rp2040
-DRIVER := $(CURDIR)/build/tools/tinygo-packages-driver
+# パスに版を入れて、版を上げたら作り直されるようにする
+DRIVER_VERSION := v0.1.0
+DRIVER := $(CURDIR)/build/tools/$(DRIVER_VERSION)/tinygo-packages-driver
 
 .PHONY: lint
 lint: $(DRIVER)
@@ -32,7 +34,7 @@ lint: $(DRIVER)
 
 # Go の版を書いたファイル（ここでは mise.toml）が変わったら作り直す
 $(DRIVER): mise.toml
-	GOBIN='$(dir $(DRIVER))' go install github.com/tamachi-go/tinygo-packages-driver@v0.1.0
+	GOBIN='$(dir $(DRIVER))' go install github.com/tamachi-go/tinygo-packages-driver@$(DRIVER_VERSION)
 ```
 
 | 環境変数                       | 値                                                                                                                                                   |
