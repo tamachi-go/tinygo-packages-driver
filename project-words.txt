@@ -29,6 +29,7 @@ modfile
 nlreturn
 noctx
 noinlineerr
+nolint
 nonamedreturns
 shellcheck
 testpackage

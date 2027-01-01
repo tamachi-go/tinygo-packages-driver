@@ -58,6 +58,8 @@ $(DRIVER): mise.toml
 [mise](https://mise.jdx.dev/) を入れて `make setup` を流す<br>
 コマンドの一覧は `make help` で出る
 
+Issue や Pull Request を出すときの決まりは [CONTRIBUTING.md](CONTRIBUTING.md) にある
+
 `go.mod` の `go` 行は使う側に求める最低の版で、開発に使う版（`mise.toml`）とは揃えない<br>
 最低の版で動くことは `make test-min-go` で確かめる
 
