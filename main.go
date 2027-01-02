@@ -140,7 +140,7 @@ func withTinygoInfo(env []string, out []byte) ([]string, error) {
 	), nil
 }
 
-// os.Getenv と同じく、env に同じキーが複数あれば後の値を返す
+// exec.Cmd の Env と同じく、env に同じキーが複数あれば後の値を返す
 func lookupEnv(env []string, key string) string {
 	v := ""
 	for _, kv := range env {
