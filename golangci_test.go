@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-// TestGolangciLint ビルドしたドライバーを実際の golangci-lint から使い、golangci-lint が型情報を読めることを見る
+// ビルドしたドライバーを実際の golangci-lint から使い、golangci-lint が型情報を読めることを確認する
 func TestGolangciLint(t *testing.T) {
 	t.Parallel()
 	requireTinygo(t)

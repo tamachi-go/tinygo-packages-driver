@@ -31,7 +31,7 @@ func newTestChecker(t *testing.T) *checker {
 	}
 }
 
-// readExport golangci-lint が依存の型を得るのと同じく、ExportFile を gcexportdata で読む
+// golangci-lint が依存の型を得るのと同じく、ExportFile を gcexportdata で読む
 func readExport(t *testing.T, path, pkgPath string) *types.Package {
 	t.Helper()
 
@@ -53,12 +53,12 @@ func TestCheck(t *testing.T) {
 		name    string
 		pkgPath string
 		src     string
-		// overlay なら src をディスクに書かず c.overlay で渡す
+		// true なら src をディスクに書かず、c.overlay で渡す
 		overlay      bool
 		wantFailed   bool
 		wantErrKinds []packages.ErrorKind
 		wantStripped bool
-		// wantExport 書き出した export data から引けるはずの名前
+		// 書き出した export data から引けるはずの名前
 		wantExport string
 	}{
 		{name: "unsafe", pkgPath: "unsafe"},
@@ -143,7 +143,7 @@ func TestCheck(t *testing.T) {
 	}
 }
 
-// newCheckTarget 型検査済みの depPath を import できる、src を GoFiles に持つパッケージを用意する
+// 型検査済みの depPath を import できる、src を GoFiles に持つパッケージを用意する
 // src が空ならファイルを持たない
 func newCheckTarget(t *testing.T, c *checker, pkgPath, src string, overlay bool) *packages.Package {
 	t.Helper()
@@ -251,7 +251,7 @@ func TestWriteFile(t *testing.T) {
 
 	tests := []struct {
 		name string
-		// existing 先に書いておく内容
+		// あらかじめキャッシュに書いておく内容
 		existing   []string
 		data       string
 		missingDir bool

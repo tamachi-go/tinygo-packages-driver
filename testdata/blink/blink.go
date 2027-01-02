@@ -3,7 +3,7 @@ package blink
 
 import "machine"
 
-// LED ボードの LED のピン
+// ボードの LED のピンを返す
 func LED() machine.Pin {
 	return machine.LED
 }

@@ -17,7 +17,7 @@ const testTarget = "xiao-rp2040"
 
 const fixturePattern = "./testdata/blink"
 
-// requireTinygo 実際の TinyGo を呼ぶテストを、-short か TinyGo がないときに飛ばす
+// -short のときと TinyGo がないときは、実際の TinyGo を呼ぶテストを飛ばす
 func requireTinygo(t *testing.T) {
 	t.Helper()
 
@@ -151,7 +151,7 @@ func TestRun(t *testing.T) {
 	}
 }
 
-// decodeRoot run の出力を読み、ただ 1 つの root のパッケージを返す
+// run の出力を読み、ただ 1 つの root のパッケージを返す
 // 依存も含めて全パッケージの export data を書き出したことも見る
 func decodeRoot(t *testing.T, out []byte) *packages.Package {
 	t.Helper()
