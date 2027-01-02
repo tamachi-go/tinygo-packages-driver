@@ -114,7 +114,7 @@ func tinygoEnv(env []string) ([]string, error) {
 	return withTinygoInfo(env, out)
 }
 
-// withTinygoInfo `tinygo info -json` の出力 out に合わせて go list する環境変数を env に足す
+// `tinygo info -json` の出力 out に合わせて go list するための環境変数を、env に足して返す
 func withTinygoInfo(env []string, out []byte) ([]string, error) {
 	var info struct {
 		GOROOT    string   `json:"goroot"`
@@ -140,7 +140,7 @@ func withTinygoInfo(env []string, out []byte) ([]string, error) {
 	), nil
 }
 
-// lookupEnv os.Getenv と同じく、同じキーが複数あれば後の値を返す
+// os.Getenv と同じく、env に同じキーが複数あれば後の値を返す
 func lookupEnv(env []string, key string) string {
 	v := ""
 	for _, kv := range env {
@@ -160,7 +160,7 @@ type checker struct {
 	cacheDir string
 }
 
-// check p を型検査して p.Types と p.ExportFile を埋める
+// p を型検査して p.Types と p.ExportFile を埋める
 func (c *checker) check(p *packages.Package) error {
 	if p.PkgPath == "unsafe" {
 		p.CompiledGoFiles = p.GoFiles
@@ -196,7 +196,7 @@ func (c *checker) check(p *packages.Package) error {
 	return nil
 }
 
-// parseFiles p.GoFiles を構文解析して p.CompiledGoFiles を埋める
+// p.GoFiles を構文解析して p.CompiledGoFiles を埋める
 // どれかのファイルから cgo を取り除いたら true も返す
 // root の構文エラーは p.Errors に入れて続け、依存の構文エラーでは失敗する
 func (c *checker) parseFiles(p *packages.Package) ([]*ast.File, bool, error) {
@@ -244,7 +244,7 @@ func importerOf(p *packages.Package) types.Importer {
 	})
 }
 
-// handleTypeErrors 型エラーを p の種類に応じて扱う（debug なら全て標準エラーにも出す）
+// 型エラーを p の種類に応じて扱う（debug なら全て標準エラーにも出す）
 //   - lint 対象（root）: p.Errors に入れて golangci-lint に報告させる
 //     golangci-lint 自身の再検査はホストの GOARCH（64bit）で行われ、`var n int = 1 << 32` のような
 //     32bit の ARM でだけ起きるエラーを見逃すため
@@ -289,7 +289,7 @@ func toPackagesErrors(fset *token.FileSet, err error) []packages.Error {
 	}
 }
 
-// stripCgo `import "C"` を含む f を cgo なしで型検査できる形に書き換え、書き換えたら true を返す
+// `import "C"` を含む f を cgo なしで型検査できる形に書き換え、書き換えたら true を返す
 // TinyGo の cgo は gc の cgo ツールでは処理できないので、C の宣言は再現せず次のように近似する
 // 対象は TinyGo 側の依存パッケージだけで、lint 対象のコードは cgo を使わない前提
 // シグネチャや型宣言、`var x C.T` など型の位置に現れる C の型は扱わない
@@ -335,7 +335,7 @@ func zeroCValues(d *ast.GenDecl) {
 	}
 }
 
-// removeUnusedImports 関数本体を消したことで未使用になった import を消す
+// 関数本体を消したことで未使用になった import を消す
 func removeUnusedImports(fset *token.FileSet, f *ast.File) {
 	for _, imp := range append([]*ast.ImportSpec(nil), f.Imports...) {
 		path := strings.Trim(imp.Path.Value, `"`)
@@ -379,7 +379,7 @@ func (c *checker) writeGoFile(f *ast.File, orig string) (string, error) {
 	return c.writeFile(buf.Bytes(), "_"+filepath.Base(orig))
 }
 
-// writeFile 内容のハッシュをファイル名にするので、同じ内容なら書き直さない
+// キャッシュのファイル名は内容のハッシュなので、同じ内容なら書き直さない
 func (c *checker) writeFile(data []byte, suffix string) (string, error) {
 	sum := sha256.Sum256(data)
 	path := filepath.Join(c.cacheDir, hex.EncodeToString(sum[:])+suffix)
