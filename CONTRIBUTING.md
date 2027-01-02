@@ -16,6 +16,8 @@ tinygo-packages-driver に Issue や Pull Request を出すときの決まり
 - Go は [Google Go Style Guide](https://google.github.io/styleguide/go/) に従う
 - ドキュメントもコードのコメントも、`。` を使わず 1 行に 1 文で書く
   - Markdown の同じ段落の中で改行するときは、行末に `<br>` を付ける
+- Go の doc コメントは、宣言する識別子の名前から書き始めない（例: `// Foo 温度を読む` ではなく `// 温度を読む`）
+  - 例外はパッケージの doc で、`// Package foo 説明` の形で書く（`package main` はコマンド名で始める）
 - lint は `nolint` で黙らせず、コードを直して通す
   - どうしても必要なときは理由を書く
 

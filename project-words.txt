@@ -13,6 +13,7 @@ fset
 funlen
 GOBIN
 goconst
+godoclint
 godox
 gofmt
 goimports
